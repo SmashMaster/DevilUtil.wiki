@@ -1,6 +1,6 @@
-To make a game with DevilUtil, you must have LWJGL and DevilUtil included in your project. See 'how to 
+To make a game with DevilUtil, you must have DevilUtil and LWJGL included in your project. See  [Getting Started with DevilUtil](https://github.com/SmashMaster/DevilUtil/wiki/Getting-Started-with-DevilUtil). 
 
-Making a game with DevilUtil is as simple as extending the Game class. Here is a full example of a working window:
+When you're set up, making a game with DevilUtil is as simple as extending the Game class. Here is a full example of a working window:
 
     import com.samrj.devil.config.*;
     import com.samrj.devil.display.DisplayException;
@@ -11,7 +11,6 @@ Making a game with DevilUtil is as simple as extending the Game class. Here is a
 
     public class Main extends Game
     {
-        //Context and window hints.
         private static HintSet hints()
         {
             HintSet hints = new HintSet();
@@ -36,21 +35,20 @@ Hints tell GLFW how to create the window and OpenGL context. For more informatio
             return config;
         }
 
-The configuration simply maps named fields to values. You can register as many fields as you want. The following 5 fields will affect DevilUtil game creation:
+The configuration simply maps named fields to values, and can be accessed inside your game. You can register your own custom fields, too. The following 5 fields will affect DevilUtil game creation:
 
 * **fullscreen** - Whether to create a full-screen window.
-* **borderless** - Whether the window should be decorated or not. Does nothing to full-screen windows. You may create a borderless fullscreen window by setting this to true, `fullscreen` to false, and `res` to your desktop resolution.
+* **borderless** - Whether the window should be decorated or not. Overridden by `fullscreen`. You may create a borderless fullscreen window by setting this to true, `fullscreen` to false, and `res` to your desktop resolution.
 * **res** - The desired resolution, in pixels.
 * **vsync** - Whether to use vertical synchronization. Prevents screen tearing at the expense of frame rate.
 * **fps** - What frame rate to run at, in frames per second. Overridden by `vsync`.
 
+You may also load a configuration from a text file like this:
 
-You may also load configurations from text files with the following format:
-
-    fullscreen: false //Comments are allowed
-    borderless: false
+    fullscreen: false
+    borderless: false //Comments are allowed
     res: 1280, 720
-    vsync: false
+    vsync: true
     fps: 60
 
 Continuing onward, make sure to override the default constructor to pass in your hints and configuration, and to run any initialization code for your game.
@@ -62,8 +60,7 @@ Continuing onward, make sure to override the default constructor to pass in your
             //Set up your game here.
         }
 
-        //These input methods are called in the order they were recieved, at the
-        //beginning of each frame.
+Also make sure to override the input methods. These input methods are called in the order events were received, at the beginning of each frame. By the time `step()` is called, the input buffer is always empty.
 
         @Override
         public void onMouseMoved(float x, float y, float dx, float dy) {}
@@ -76,6 +73,8 @@ Continuing onward, make sure to override the default constructor to pass in your
 
         @Override
         public void onKey(int key, int action, int mods) {}
+
+The step method is special. It is called after the input methods and before rendering. It may be called any number of times per frame, depending on the frame rate. The time step is not constant, but is guaranteed to be around 1/120th of a second. If this method is 
 
         @Override
         public void step(float dt)
