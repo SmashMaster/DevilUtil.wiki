@@ -74,31 +74,25 @@ Also make sure to override the input methods. These input methods are called in 
         @Override
         public void onKey(int key, int action, int mods) {}
 
-The step method is special. It is called after the input methods and before rendering. It may be called any number of times per frame, depending on the frame rate. The time step is not constant, but is guaranteed to be around 1/120th of a second. If this method is 
+The step method is special. It is called after the input methods and before rendering. It may be called any number of times per frame, depending on the frame rate. The time step is not constant, but is guaranteed to be around 1/120th of a second. **WARNING:** If this method executes slower than the time step, it will be called more and more until your game grinds to a halt. You might wish to limit the number of times it can be called per frame.
 
         @Override
-        public void step(float dt)
-        {
-            //Called after the input methods and before rendering. May be called any
-            //number of times per frame, depending on the frame rate. The time step
-            //is not constant, but is guaranteed not to be much larger or smaller
-            //than 1/120th of a second.
-        }
+        public void step(float dt) {}
+
+The render method is called once per frame, after the time step. It is the last method called before buffers swap and the new frame is displayed. You can have OpenGL draw calls anywhere, even in the input methods, but this is the most appropriate place for them. Conversely, you can do logic code in this method or ignore `step()` entirely if you want.
 
         @Override
         public void render()
         {
-            //Called once per frame, after the time step.
         }
+
+Any native resources you use can be released in the onDestroy() method.
 
         @Override
-        public void onDestroy()
-        {
-            //Called by destroy();
-        }
+        public void onDestroy() {}
     }
 
-Finally, simply create an instance of your game and run it:
+To put everything together, simply create an instance of your game and run it:
 
         public static void main(String[] args)
         {
@@ -118,3 +112,5 @@ Finally, simply create an instance of your game and run it:
                 Game.terminate();
             }
         }
+
+That's it! You should have a working OpenGL context and window.
