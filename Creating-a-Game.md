@@ -114,3 +114,5 @@ To put everything together, simply create an instance of your game and run it:
         }
 
 That's it! You should have a working OpenGL context and window.
+
+To see the full, working code, [visit this Gist](https://gist.github.com/SmashMaster/b4563dd502c38655d923).
