@@ -1,6 +1,6 @@
 To make a game with DevilUtil, you must have DevilUtil and LWJGL included in your project. See  [Getting Started with DevilUtil](https://github.com/SmashMaster/DevilUtil/wiki/Getting-Started-with-DevilUtil). 
 
-When you're set up, making a game with DevilUtil is as simple as extending the Game class. Here is a full example of a working window:
+When you're set up, making a game with DevilUtil is as simple as extending the Game class. Below, we will step through a full, working example of a game, one piece of code at a time.
 
     import com.samrj.devil.config.*;
     import com.samrj.devil.display.DisplayException;
